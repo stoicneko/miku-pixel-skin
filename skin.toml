@@ -1,0 +1,129 @@
+# Miku 像素：跟 Miku Hatsune 光标同一套像素画。阶梯圆角的像素面板（九宫格），右上方趴着 Q 版 Miku，旁边一个音符。
+# 配色从光标里提取：发色青绿 #68E0D6、深蓝 #0E5677、描边 #303030、发绳红 #FF3030。
+# 贴图由 tools/gen_assets.py 从光标生成，按 175% 缩放逐像素清晰（图片像素 = DIP × 1.75），其他缩放下会略软。
+# 所有图片路径都相对于本皮肤目录。
+
+schema_version = 2
+id = "miku-pixel"
+name = "Miku 像素"
+version = "1.0.0"
+author = "stoicneko"
+description = "像素风九宫格面板，右上方趴着 Q 版初音，青绿配色，红色选中条。"
+base = "canvas"
+
+[supports]
+layouts = ["horizontal", "vertical"]
+themes = ["dark", "light"]
+
+[candidate_window]
+min_width_dip = 200
+item_corner_radius_dip = 0         # 像素风：选中 / 悬停高亮用直角
+line_gap_dip = 4
+
+# 63×63 的面板图，每个像素画格子 3 像素；切片 21 像素（7 格），画成 12 DIP = 175% 下正好 21 像素。
+[candidate_window.border_image]
+source = "assets/panel-dark.png"
+light_source = "assets/panel-light.png"
+slice_dip = [21]
+width_dip = [12]
+fill = true
+
+[candidate_window.content_insets_dip]
+top = 10
+right = 14
+bottom = 10
+left = 14
+
+# 上方留出 Miku 和音符伸出面板的高度。
+[candidate_window.outer_insets_dip]
+top = 48
+right = 0
+bottom = 0
+left = 0
+
+# 趴着的 Miku：贴在右上角，往上伸出 48 DIP，肚子压住面板上沿 8 DIP。
+[[candidate_window.decorations]]
+image = "assets/miku.png"
+anchor = "top-right"
+offset_x_dip = -12
+offset_y_dip = -48
+width_dip = 72
+height_dip = 56
+z_index = 2
+
+# 音符：飘在 Miku 左边。
+[[candidate_window.decorations]]
+image = "assets/note.png"
+anchor = "top-right"
+offset_x_dip = -84
+offset_y_dip = -40
+width_dip = 20
+height_dip = 20
+z_index = 2
+
+# 深色：深灰蓝面板，浅色文字，青绿序号。
+[candidate.dark]
+accent = "#68E0D6"
+selected = "rgba(104, 224, 214, 0.22)"
+hover = "rgba(104, 224, 214, 0.12)"
+show_selected_bar = true
+selected_bar = "#FF3030"
+text = "#E6FBF8"
+number = "#68E0D6"
+selected_text = "#FFFFFF"
+selected_number = "#FFFFFF"
+preedit_text = "#8FEFE6"
+preedit_caret = "#FF3030"
+translation = "#9FC9E8"
+
+[candidate.dark.menu]
+background = "#272832"
+border = "#68E0D6"
+text = "#E6FBF8"
+hover = "rgba(104, 224, 214, 0.18)"
+
+# 浅色：薄荷白面板，深色文字，深蓝序号。
+[candidate.light]
+accent = "#0E5677"
+selected = "rgba(104, 224, 214, 0.45)"
+hover = "rgba(104, 224, 214, 0.22)"
+show_selected_bar = true
+selected_bar = "#FF3030"
+text = "#22262E"
+number = "#0E5677"
+selected_text = "#22262E"
+selected_number = "#0E5677"
+preedit_text = "#0E5677"
+preedit_caret = "#FF3030"
+translation = "#81596E"
+
+[candidate.light.menu]
+background = "#F5FFFD"
+border = "#0E5677"
+text = "#22262E"
+hover = "rgba(104, 224, 214, 0.30)"
+
+[toolbar]
+corner_radius_dip = 4
+icon_corner_radius_dip = 2
+
+[toolbar.dark]
+background = "#272832"
+border = "#68E0D6"
+handle = "#68E0D6"
+divider = "rgba(104, 224, 214, 0.30)"
+icon = "#E6FBF8"
+hover = "rgba(104, 224, 214, 0.18)"
+
+[toolbar.light]
+background = "#F5FFFD"
+border = "#0E5677"
+handle = "#68E0D6"
+divider = "rgba(14, 86, 119, 0.25)"
+icon = "#22262E"
+hover = "rgba(104, 224, 214, 0.30)"
+
+[license]
+code = "MIT"
+assets = "personal use only"
+source = "Pixel art from the 'Miku Hatsune' cursor set by supermariofps (based on a set by petit devil / ぷちでびる), cursors-4u.com. Hatsune Miku is a character of Crypton Future Media."
